@@ -37,7 +37,11 @@ export BFS
 find the shortest path between startnode and endnode in a
 graph using the path found by BFS
 """
-function shortestpath(bfs_result::Dict{Node,Union{Node,Nothing}}, startnode::Node, endnode::Node) where {Node}
+function shortestpath(
+    bfs_result::Dict{Node,Union{Node,Nothing}},
+    startnode::Node,
+    endnode::Node,
+) where {Node}
     if endnode ∉ keys(bfs_result)
         return []  # no path found
     end
@@ -97,5 +101,33 @@ function possible_paths(grid, start::Node, finish::Node) where {Node}
 end
 export possible_paths
 
+"""
+Condition for storing a node i in the `seen` set in the DFS traversal
+"""
+function store_cond(graph, node::Node) where {Node}
+    true
+end
+
+"""
+Condition to end the search at this node without checking its neighbours
+"""
+function premature_end(graph, node::Node) where {Node}
+    false
+end
+
+"""
+traverse all nodes in a graph with DFS
+"""
+function DFS(graph, current::Node, seen::Set{Node} = Set{Node}()) where {Node}
+    store_cond(graph, current) && push!(seen, current)
+    premature_end(graph, current) && return seen
+    for next in neighbours(graph, current)
+        if next ∉ seen
+            seen = DFS(graph, next, seen)
+        end
+    end
+    seen
+end
+export DFS
 
 end # module Graphs
