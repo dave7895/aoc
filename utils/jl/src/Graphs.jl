@@ -54,6 +54,14 @@ function shortestpath(bfs_result::Dict{Node,Union{Node,Nothing}}, startnode::Nod
     end
     reverse(path)
 end
+
+"""
+find the shortest path between `startnode` and `endnode` via BFS and
+feed the result to the method taking the BFS dictionary
+"""
+function shortestpath(graph, startnode::Node, endnode::Node) where {Node}
+    shortestpath(BFS(graph, startnode, endnode), startnode, endnode)
+end
 export shortestpath
 
 
