@@ -50,6 +50,15 @@ function read_as_matrix(input::AbstractString)
 end
 export read_as_matrix
 
+"""
+pretty_matrix(mat::AbstractMatrix)
+turns a Char or digit matrix into a string for printing
+"""
+function pretty_matrix(mat::AbstractMatrix)
+    join(join.(eachrow(mat)), '\n')
+end
+export pretty_matrix
+
 
 function invert_dict(d)
     inverted = Dict()
